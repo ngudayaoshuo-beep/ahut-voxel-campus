@@ -2,22 +2,31 @@
 
 从秀山的映书湖到佳山的梧桐大道，用 Blender 方块模型记录安徽工业大学的两个校区。你可以直接打开场景，选一栋熟悉的楼调整细节，也可以沿着建模脚本看看树冠、窗格和校门上的字是怎样拼出来的。
 
-**[下载可编辑模型](https://github.com/ngudayaoshuo-beep/ahut-voxel-campus/releases/tag/v1.0.0)** · [秀山建模脚本](01_秀山校区/blender/) · [佳山建模脚本](02_佳山校区/blender/)
+**[模型分卷与校验清单](https://github.com/ngudayaoshuo-beep/ahut-voxel-campus/releases/tag/v1.0.0)** · [秀山建模脚本](01_秀山校区/blender/) · [佳山建模脚本](02_佳山校区/blender/)
 
 | 秀山校区 · 图书馆 | 佳山校区 · 西南门 |
 | --- | --- |
 | ![秀山图书馆前的台阶与行道树](previews/xiushan.jpg) | ![佳山校门与梧桐大道](previews/jiashan.jpg) |
-| [下载秀山 v05](https://github.com/ngudayaoshuo-beep/ahut-voxel-campus/releases/download/v1.0.0/xiushan_voxel_v05.blend) · 305 个网格 | [下载佳山 v04](https://github.com/ngudayaoshuo-beep/ahut-voxel-campus/releases/download/v1.0.0/jiashan_voxel_v04.blend) · 726 个网格 |
+| 秀山 v05 · 926 MiB · 305 个网格 | 佳山 v04 · 952 MiB · 726 个网格 |
 
 上图来自配套网页漫游。Blender 公开版保留了校园几何，移除了卫星底图、天空贴图、外部字体和附带图像，光照、远景和文字显示会有差异。
 
-## 打开模型
+## 下载与打开
 
-1. 从 Releases 单独下载一个 `.blend` 文件。GitHub 的 **Download ZIP** 只包含脚本、文档和预览图。
-2. 在 Blender 4.5 LTS 中选择「文件 → 打开」。无需运行脚本。每个场景有约 8,000 万个顶点，建议一次只打开一个，先使用实体视图。
-3. 在大纲视图里选中物体，按小键盘句点聚焦。编辑前可以先另存副本。
+1. 下载 [download.py](https://raw.githubusercontent.com/ngudayaoshuo-beep/ahut-voxel-campus/main/download.py) 或解压仓库的 **Code → Download ZIP**。需要 Python 3.8 或更新版本，无需安装第三方包。
+2. 在脚本所在目录打开终端，选一条命令执行。Windows 可用 `py` 替换 `python3`。
 
-两个文件均已用 Blender 4.5.18 LTS 重新打开验证。下载校验清单和两个模型后，可在同一目录执行 `shasum -a 256 -c SHA256SUMS.txt`。
+```bash
+python3 download.py xiushan   # 秀山
+python3 download.py jiashan   # 佳山
+python3 download.py all       # 两个校区
+```
+
+3. 看到 **SHA-256 OK** 后，在 Blender 4.5 LTS 打开生成的 `.blend` 文件。每个校区有约 8,000 万个顶点，建议一次只打开一个，先使用实体视图。在大纲视图里选中物体后，按小键盘句点聚焦。
+
+脚本从 Releases 获取分卷，秀山 39 卷、佳山 40 卷。中断后重复原命令即可复用已校验的分卷。每个校区请预留约 2.5 GB 空间。确认模型能打开后可自行清理 `parts/` 下对应的分卷。
+
+已手动下载分卷？把同一校区的所有编号文件放进 `parts/`，运行 `python3 download.py xiushan --offline` 或 `python3 download.py jiashan --offline`。分卷和完整模型都会进行 SHA-256 校验。遇到同名且校验不同的文件时，脚本会停止。
 
 ## 阅读建模代码
 
@@ -41,4 +50,4 @@
 | Python 建模脚本 | [MIT](LICENSE-MIT) |
 | Blender 模型、预览图中的原创内容 | [CC BY-NC 4.0](LICENSE-MODELS.md) · 须署名，仅限非商业使用，改编请注明修改 |
 
-**English** · Two editable voxel scenes of Anhui University of Technology, tested in Blender 4.5 LTS. Download the individual `.blend` assets from Releases. Scripts are MIT licensed. Original models and previews are CC BY-NC 4.0. The raw inputs for a full rebuild are not included.
+**English** · Two editable voxel scenes of Anhui University of Technology, tested in Blender 4.5 LTS. Run `python3 download.py all` to download, verify and assemble both scenes from Release assets. Scripts are MIT licensed. Original models and previews are CC BY-NC 4.0. The raw inputs for a full rebuild are not included.
