@@ -1,0 +1,15 @@
+*.blend*
+*.zip
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.hdr
+.env*
+.claude/
+.DS_Store
+__pycache__/
+**/数据/
+**/参考/
+**/音乐/
+**/成品/
